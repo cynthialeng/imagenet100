@@ -154,3 +154,6 @@ backend/data/
 training/outputs/interactive/
 
 training/hw3/archive/
+training/hw4/report/
+training/hw4/recover_checkpoints.py
+training/hw4/test_training.py

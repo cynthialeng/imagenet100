@@ -1,4 +1,4 @@
-"""Local training jobs and live metrics. Added with assistance from OpenAI Codex."""
+"""Local training jobs and live metrics."""
 
 import csv
 import json

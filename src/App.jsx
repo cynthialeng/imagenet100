@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import PredictionPanel from './PredictionPanel'
 import ResultsPanel from './ResultsPanel'
 import TrainingPanel from './TrainingPanel'
+import ClassifierWorkspace from './ClassifierWorkspace'
 
 const API_URL = '/api'
 
 function App() {
+  const [activeView, setActiveView] = useState('predict')
   const [images, setImages] = useState([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [annotations, setAnnotations] = useState([])
@@ -41,14 +42,16 @@ function App() {
   useEffect(() => {
     if (!selectedImage) return
 
-    fetch(`${API_URL}/images/${selectedImage.id}/annotations`)
+    const controller = new AbortController()
+    fetch(`${API_URL}/images/${selectedImage.id}/annotations`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load annotations.')
         return response.json()
       })
-      .then(setAnnotations)
-      .catch((loadError) => setAnnotationError(loadError.message))
-      .finally(() => setIsLoadingAnnotations(false))
+      .then((rows) => { if (!controller.signal.aborted) setAnnotations(rows) })
+      .catch((loadError) => { if (!controller.signal.aborted) setAnnotationError(loadError.message) })
+      .finally(() => { if (!controller.signal.aborted) setIsLoadingAnnotations(false) })
+    return () => controller.abort()
   }, [selectedImage])
 
   useEffect(() => {
@@ -66,6 +69,7 @@ function App() {
 
   function selectImage(index) {
     setSelectedIndex(index)
+    setAnnotations([])
     setIsLoadingAnnotations(true)
     setAnnotationError('')
     setSelectedAnnotationId(null)
@@ -229,13 +233,18 @@ function App() {
         <p className="eyebrow">Research data viewer</p>
         <h1>ImageNet100</h1>
         <p className="description">
-          Explore how deep learning models recognize and classify images across
-          100 object categories. Using a subset of ImageNet, this project
-          investigates image classification, model performance, and the
-          challenges of visual recognition.
+          Explore images, compare classifiers, and inspect their mistakes.
+          Predict tabby cats, cauliflower, and computer keyboards with a small
+          ConvNeXt model trained from scratch.
         </p>
       </header>
 
+      <nav className="app-navigation" aria-label="Workspace">
+        {[['predict', 'Predict'], ['results', 'Evaluate'], ['viewer', 'Browse & annotate'], ['training', 'Training lab']].map(([id, label]) => <button key={id} type="button" aria-current={activeView === id ? 'page' : undefined} onClick={() => setActiveView(id)}>{label}</button>)}
+      </nav>
+      <ClassifierWorkspace view={activeView} onViewChange={setActiveView} />
+      <div hidden={activeView !== 'viewer'}>
+      <p className="workspace-note">The original 50-image viewer supports labels, zoom, pan, and saved bounding boxes. </p>
       {error && <p className="error-message">{error}</p>}
       {isLoading && <p className="loading">Loading images...</p>}
 
@@ -354,9 +363,9 @@ function App() {
           )}
         </section>
       </section>}
-      <PredictionPanel />
-      <ResultsPanel />
-      <TrainingPanel />
+      </div>
+      {activeView === 'results' && <details className="legacy-details"><summary>Earlier HW2 results</summary><ResultsPanel /></details>}
+      <div hidden={activeView !== 'training'}><p className="workspace-note">Experiment with the original two-hidden-layer MLP. Each run is separate from the evaluated HW4 classifiers.</p><TrainingPanel /></div>
     </main>
   )
 }

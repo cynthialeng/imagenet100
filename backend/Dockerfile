@@ -8,6 +8,9 @@ RUN pip install --no-cache-dir -r ./backend/requirements.txt
 COPY backend ./backend
 COPY public ./public
 COPY training/model.py training/data.py training/train.py ./training/
+COPY training/hw3/models.py training/hw3/train.py ./training/hw3/
+COPY training/hw4/models.py ./training/hw4/
+COPY training/hw4/outputs/first_comparison ./training/hw4/outputs/first_comparison
 COPY training/outputs/two_hidden/best_model.pt ./training/outputs/two_hidden/best_model.pt
 COPY data/hw2/metadata.json ./data/hw2/metadata.json
 COPY data/hw2/test ./data/hw2/test

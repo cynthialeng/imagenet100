@@ -1,0 +1,14 @@
+{
+  "model": "fixed_fusion",
+  "status": "completed",
+  "best": {
+    "epoch": 7,
+    "train_loss": 0.8833205087979634,
+    "train_accuracy": 0.5666666666666667,
+    "val_loss": 0.9023404812812805,
+    "val_accuracy": 0.5866666666666667,
+    "seconds": 0.44495033426210284
+  },
+  "parameters": 408995,
+  "total_seconds": 44.498325374908745
+}

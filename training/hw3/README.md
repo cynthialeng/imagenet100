@@ -62,5 +62,3 @@ consistently outperform fixed fusion. Max pooling helped the CNN but barely
 changed fusion. MLP/fusion overfit; both CNNs were still improving at epoch 100.
 Fusion took about 0.43–0.45 seconds per epoch versus 0.26 for the MLP.
 These are small, single-seed results; the test split was already used in HW2.
-
-AI assistance: OpenAI Codex assisted with code, analysis, and documentation.

@@ -1,4 +1,4 @@
-"""Read saved experiment results; added with assistance from OpenAI Codex."""
+"""Read saved experiment results."""
 
 import csv
 import json

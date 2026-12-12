@@ -1,0 +1,31 @@
+{
+  "model": "fixed_fusion",
+  "pretrained": false,
+  "seed": 42,
+  "epochs": 100,
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "device": "cpu",
+  "threads": 1,
+  "deterministic": true,
+  "classes": [
+    "tabby",
+    "cauliflower",
+    "computer keyboard"
+  ],
+  "image_size": 32,
+  "preprocessing": "RGB, bilinear resize 32x32, pixels / 255",
+  "data_dir": "/Users/lengx/Desktop/viewer/imagenet100-viewer/data/hw2",
+  "manifest_sha256": "2925b4f364f56dffca848a9484456bc064a18fb1679cb9e11b4b634e3cffcb58",
+  "train_images": 600,
+  "val_images": 150,
+  "parameters": 408995,
+  "checkpoint_selection": "lowest validation loss",
+  "torch_version": "2.14.1",
+  "python_version": "3.11.4",
+  "convnext_widths": null,
+  "convnext_blocks_per_stage": null,
+  "baseline_pooling": "max"
+}

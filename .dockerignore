@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+.venv
+**/__pycache__
+**/*.pyc
+backend/data
+training/outputs/interactive
+training/hw3/archive
+training/hw4/report

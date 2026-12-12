@@ -1,0 +1,14 @@
+{
+  "model": "mlp",
+  "status": "completed",
+  "best": {
+    "epoch": 11,
+    "train_loss": 0.7657921783129374,
+    "train_accuracy": 0.6516666666666666,
+    "val_loss": 0.9113485884666442,
+    "val_accuracy": 0.6133333333333333,
+    "seconds": 0.25756358401849866
+  },
+  "parameters": 401795,
+  "total_seconds": 27.903776832856238
+}

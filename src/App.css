@@ -9,6 +9,172 @@
   margin-bottom: 36px;
 }
 
+.app-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.app-navigation button {
+  padding: 9px 12px;
+  border: 1px solid #b9cbc2;
+  color: #173f35;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-navigation button[aria-current],
+.app-navigation button:hover {
+  border-color: #e28f45;
+  background: #fff8ed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e28f45;
+  outline-offset: 3px;
+}
+
+.final-panel {
+  margin-top: 0 !important;
+}
+
+.workspace-note {
+  color: #52635d;
+  line-height: 1.6;
+}
+
+.compare-checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+
+.compare-checkbox input {
+  accent-color: #356859;
+}
+
+.result-model-name {
+  margin: 0 0 8px;
+  color: #52635d;
+  font-size: 0.85rem;
+}
+
+.text-button,
+.table-model-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #173f35;
+  text-align: left;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button {
+  margin-top: 12px;
+}
+
+.table-model-button {
+  font-weight: 600;
+}
+
+.active-result {
+  background: #fff8ed;
+}
+
+.confusion-table td {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #173f35;
+}
+
+.chart-selected {
+  stroke: #777777;
+  stroke-dasharray: 4 4;
+}
+
+.example-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #d8e1dc;
+  background: #ffffff;
+  color: #52635d;
+  text-align: left;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.example-card:hover {
+  border-color: #e28f45;
+  background: #fff8ed;
+}
+
+.example-card img {
+  width: 100%;
+  height: 135px;
+  object-fit: contain;
+  background: #edf2ef;
+  margin-bottom: 5px;
+}
+
+.correct-label { color: #356859; }
+.incorrect-label { color: #8d3128; }
+
+.example-pagination {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+
+.experiment-details,
+.legacy-details {
+  margin-top: 24px;
+  border-top: 1px solid #d8e1dc;
+  padding-top: 16px;
+  line-height: 1.65;
+  color: #52635d;
+}
+
+.experiment-details summary,
+.legacy-details summary {
+  color: #173f35;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .example-filters { grid-template-columns: 1fr; }
+  .example-grid { grid-template-columns: 1fr; }
+  .results-table { font-size: 0.75rem; }
+  .app-navigation button { font-size: 0.85rem; }
+}
+
 .eyebrow {
   margin: 0 0 16px;
   color: #356859;

@@ -16,10 +16,12 @@ from .models import Annotation, AnnotationCreate, ImageMetadata, Prediction
 from .prediction import predict_image
 from .results import router as results_router
 from .training import router as training_router, stop_all_runs
+from .classifier import router as classifier_router
 
 app = FastAPI(title="ImageNet100 Annotation API")
 app.include_router(results_router)
 app.include_router(training_router)
+app.include_router(classifier_router)
 
 app.add_middleware(
     CORSMiddleware,
