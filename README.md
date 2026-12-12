@@ -1,6 +1,6 @@
 # ImageNet100 Viewer
 
-A local image-classification and annotation app. Select a sample or upload an
+A local image classification and annotation app. Select a sample or upload an
 image, compare a small ConvNeXt classifier with MLP and CNN–MLP baselines, and
 inspect successes, failures, and training curves. The classifier recognizes
 **tabby cats, cauliflower, and computer keyboards** only.
@@ -21,8 +21,7 @@ python -m uvicorn backend.main:app --reload --port 8000
 ```
 
 On Windows, activate with `.venv\Scripts\activate`.
-If using an existing environment in the parent `viewer/` folder, activate that
-instead. Keep this terminal running.
+Keep this terminal running.
 
 Terminal 2 — frontend:
 
@@ -44,28 +43,8 @@ docker compose up --build
 ```
 
 Start the frontend separately using the commands above. Do not run both backend
-options on port 8000. SQLite annotations and interactive training runs persist
-through bind mounts. Docker must have access to the included data and weights.
+options on port 8000. Docker must have access to the included data and weights.
 
-## App workflow
-
-- **Predict:** choose a model/checkpoint, select a test image or upload an image,
-  and click Predict image. Optional comparison runs the same image through the
-  MLP and fixed-fusion baselines with the same selection policy. The app displays
-  class probabilities, the actual label for samples, and forward-pass timing.
-- **Evaluate:** compare all six checkpoints; select a table row to inspect its
-  architecture, training curves, confusion matrix, and per-class metrics. Filter
-  correct/incorrect examples by actual class. Click an example to inspect it in
-  Predict. Examples are shown in dataset order, not cherry-picked.
-- **Browse & annotate:** the original 50-image viewer, with zoom, pan, labeled
-  bounding boxes, and SQLite save/retrieve/delete. These 50 images cover more
-  classes than the three-class classifier supports.
-- **Training lab:** change learning rate and epochs for the original MLP, start
-  or stop a run, watch live curves, and try the run's best model. Runs save
-  separately and do not replace the evaluated classifiers.
-
-Uploads are processed locally by the backend and are not saved. The classifier always chooses one of its
-three labels, even for unrelated subjects. 
 
 ## Models, data, and results
 
@@ -87,23 +66,12 @@ weight decay 0.01, 100 epochs, batch size 32, and seed 42. These differ from HW3
 
 | Model | Loss-selected test accuracy | Accuracy-selected test accuracy |
 |---|---:|---:|
-| HW2 MLP, retrained | 61.3% | 61.3% |
-| HW3 fixed fusion, retrained | 62.0% | 65.3% |
+| HW2 MLP | 61.3% | 61.3% |
+| HW3 fixed fusion | 62.0% | 65.3% |
 | Small ConvNeXt | 74.7% | 70.7% |
 
 The original HW3 fixed-fusion SGD run reached 66.0% test accuracy. Loss-selected ConvNeXt is the app's default;
 all six checkpoints remain selectable. Accuracy ties use lower validation loss.
-Test data is never used for weight updates or checkpoint selection.
-
-Accuracy is the fraction correct. Precision measures correctness of a predicted class; recall measures how many true class images are found. Macro F1 averages
-class-wise F1 equally. Cross-entropy also reflects prediction confidence.
-The app reports these metrics on 150 held-out images and shows saved mistakes.
-The default ConvNeXt confused 15 keyboards with cats. Possible contributors
-include lost detail at 32×32 and images containing both objects; counts alone
-cannot establish the cause.
-
-The models overfit, and higher validation accuracy did not consistently improve
-test accuracy. Only one seed was used. Future work would repeat seeds. 
 
 ## Reproduce the experiments
 
