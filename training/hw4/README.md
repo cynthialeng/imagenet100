@@ -71,10 +71,4 @@ Highest validation accuracy did not consistently improve test accuracy. Both
 versions are retained and reported; the original loss-based policy remains
 available. These results are from one seed on the previously examined test set.
 
-For old runs that saved only the lowest-loss weights:
-
-```bash
-python -m training.hw4.recover_checkpoints training/hw4/outputs/first_comparison
-```
-
 Architecture reference: Liu et al., [A ConvNet for the 2020s](https://arxiv.org/abs/2201.03545).
